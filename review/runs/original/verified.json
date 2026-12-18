@@ -1,0 +1,14 @@
+{
+  "ref": "huntzzz/ubi-heldout-replication-20261215/1",
+  "verified_at": "2026-12-15T18:23:24+00:00",
+  "results_sha256": "76906f3c39af2fab512b09b786bbc09dfb89c4224a3e21d89fd28214f848f1b0",
+  "report_sha256": "aae330b6f261d3ada539b5fc275b2e9d5c408e8ec10dfb73d9cefb82a8d3e292",
+  "quota_after_seconds": {
+    "limit": 108000.0,
+    "used": 69143.922,
+    "reserved": 0.0,
+    "remaining": 38856.078
+  },
+  "elapsed_seconds": 4638.748989695,
+  "analysis_lock": "eb831f1c40554a534b11b31d98a274faf1ca415b6fa781df806234275abc94f5"
+}

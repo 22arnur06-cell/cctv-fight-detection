@@ -1,0 +1,14 @@
+{
+  "ref": "huntzzz/ubi-paired-48px-20261216/1",
+  "verified_at": "2026-12-16T14:35:14+00:00",
+  "results_sha256": "f2f064dda68eb13d23acf40dcfe747afb118c4babb8f7f8c45ba234ad1fc4a98",
+  "report_sha256": "f07d183823348607e3cd6364e043da00ca42b448261ce72a399cb9f34bb99f27",
+  "quota_after_seconds": {
+    "limit": 108000.0,
+    "used": 74049.929,
+    "reserved": 0.0,
+    "remaining": 33950.071
+  },
+  "elapsed_seconds": 4860.080760989999,
+  "analysis_lock": "179430c21c6df36c1655df871989ad9eae7c022505af6853836a4cb0a6bbb1e2"
+}

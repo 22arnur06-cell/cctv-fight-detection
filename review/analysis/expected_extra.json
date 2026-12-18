@@ -1,0 +1,11 @@
+{
+  "table_III_intervals.csv": null,
+  "effect.json": {
+    "recall_ratio_A0_over_Full224": 0.873015873015873,
+    "ci95": [
+      0.7647058823529411,
+      1.0
+    ],
+    "draws": 5000
+  }
+}

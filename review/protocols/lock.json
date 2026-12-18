@@ -1,0 +1,19 @@
+{
+  "original_protocol_sha256": "0ac454c70651ba1337c04f640cdb3bdf4bc7e85f2aff0a9cb75d565586376802",
+  "manifest_sha256": "fc7347963095a0577145daf628e2a576529bf0c722ceba0aa4440ea931a3e5bf",
+  "input_hashes": {
+    "protocol.md": "0ac454c70651ba1337c04f640cdb3bdf4bc7e85f2aff0a9cb75d565586376802",
+    "ranked.json": "fa29be6592637fed79fcd06564752900d3dbe0932451eb8a91eeed9f89bb13c7",
+    "screening.json": "5d54debb6ccbcfb7ff0cc1eb6e61a537683fb32ae16b6a142c26c36c5ad4cbe4",
+    "audit.csv": "6ee40d030643d0d70ff197e3d0894124b41975b60fe83160cacc9f6cd6dc0426",
+    "visual.py": "6ba6945cd2dd48c788bfe07139e6d67f36084412291581ff1cba334bef236597",
+    "freeze.py": "a49cf3752c2e70a584dadc4c62c89a415c1c26e4bd321045d6bc5295100cafa4",
+    "prepare.py": "47926b3c91beacec491fc9dddbde3168a5a53444992ac89a8d62777d7ebf8939"
+  },
+  "seed": 20261215,
+  "scope": "Preserved input hashes from the local record. Neither a public registration nor a trusted timestamp.",
+  "original_screening": {
+    "F": 33,
+    "N": 33
+  }
+}

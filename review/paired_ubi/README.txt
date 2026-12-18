@@ -1,0 +1,1 @@
+Run python contrast.py with NumPy. The paired array holds unrounded AUROC percentages for original and 48 px, Full224 and A0, folds 0 through 4 and 33 recordings in common order. No videos included.

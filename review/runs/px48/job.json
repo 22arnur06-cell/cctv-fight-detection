@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-16T13:11:25+00:00",
+  "quota": {
+    "limit": 108000.0,
+    "used": 69143.922,
+    "reserved": 0.0,
+    "remaining": 38856.078
+  },
+  "slug": "huntzzz/ubi-paired-48px-20261216",
+  "notebook_sha256": "877a2c63328b9f687e805c13b0e0d1f2d93eef9f6cd2c1175fc02c1eb6f10e77",
+  "timeout": 12600,
+  "manifest_sha256": "fc7347963095a0577145daf628e2a576529bf0c722ceba0aa4440ea931a3e5bf",
+  "ref": "huntzzz/ubi-paired-48px-20261216/1",
+  "created": "2026-12-16T13:11:27+00:00",
+  "url": "https://www.kaggle.com/code/huntzzz/ubi-paired-48px-20261216"
+}

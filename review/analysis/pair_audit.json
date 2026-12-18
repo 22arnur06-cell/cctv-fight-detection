@@ -1,0 +1,56 @@
+{
+  "stream": {
+    "recordings": 40,
+    "positive_windows": 2003,
+    "negative_windows": 11445,
+    "same_record_pairs": 737762,
+    "all_pairs": 22924335,
+    "same_record_percent": 3.218248206545577,
+    "ordinary_share_negative": 57.63215377894277,
+    "full224": {
+      "pooled": 73.05527641259822,
+      "fight_record_pool": 57.645116157481645,
+      "ordinary_negatives_only": 84.38394031148546,
+      "change_pp": 15.410160255116573,
+      "equal_record": 56.515205414927586,
+      "same_record_pair_weighted": 49.90181115319032,
+      "cross_record": 73.8251901273802
+    },
+    "a0": {
+      "pooled": 73.13995455048095,
+      "fight_record_pool": 57.48293727690583,
+      "ordinary_negatives_only": 84.65009353768012,
+      "change_pp": 15.657017273575121,
+      "equal_record": 56.48026800530543,
+      "same_record_pair_weighted": 49.056606331039006,
+      "cross_record": 73.94078932334435
+    }
+  },
+  "second": {
+    "recordings": 66,
+    "positive_windows": 2008,
+    "negative_windows": 12322,
+    "same_record_pairs": 380906,
+    "all_pairs": 24742576,
+    "same_record_percent": 1.539475921989691,
+    "ordinary_share_negative": 61.78380133095277,
+    "full224": {
+      "pooled": 64.41270100574815,
+      "fight_record_pool": 57.15703865362502,
+      "ordinary_negatives_only": 68.90067079638887,
+      "change_pp": 7.2556623521231085,
+      "equal_record": 58.04803772272449,
+      "same_record_pair_weighted": 47.646007151370675,
+      "cross_record": 64.67485603408963
+    },
+    "a0": {
+      "pooled": 62.174702019708874,
+      "fight_record_pool": 56.105724690957985,
+      "ordinary_negatives_only": 65.92865108592297,
+      "change_pp": 6.068977328750882,
+      "equal_record": 57.82333986135606,
+      "same_record_pair_weighted": 48.22911689498196,
+      "cross_record": 62.39274770571968
+    }
+  }
+}

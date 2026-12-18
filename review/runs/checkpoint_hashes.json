@@ -1,0 +1,82 @@
+{
+  "full224_fold0": {
+    "family": "Full224",
+    "fold": 0,
+    "seed": 42,
+    "filename": "full224_seed42_fold0_refit.pt",
+    "sha256": "8476b080651ef910c57015ac3c7927607d3a1bf81afca8bbe5c17f1d175e66e0",
+    "epochs": 5
+  },
+  "a0_fold0": {
+    "family": "A0",
+    "fold": 0,
+    "seed": 42,
+    "filename": "fold0.pt",
+    "sha256": "1376bd01c6bd8264b65793900508b0595b0dfa53cdb4f77c898a4cdd48442bb4",
+    "epochs": 5
+  },
+  "full224_fold1": {
+    "family": "Full224",
+    "fold": 1,
+    "seed": 42,
+    "filename": "full224_seed42_fold1_refit.pt",
+    "sha256": "e1e242a679a68ca4f8c6e2e0a1b4a692b1115c738da83e1ffaa773ccce54dda3",
+    "epochs": 6
+  },
+  "a0_fold1": {
+    "family": "A0",
+    "fold": 1,
+    "seed": 42,
+    "filename": "fold1.pt",
+    "sha256": "9f8780e232752825bb803d52df1a7709c873dd8bd66adb4e6d4ec6b3ddd05a41",
+    "epochs": 6
+  },
+  "full224_fold2": {
+    "family": "Full224",
+    "fold": 2,
+    "seed": 42,
+    "filename": "full224_seed42_fold2_refit.pt",
+    "sha256": "7e4ec4741705363eed8a8260309cd4ddc39cfec8fc75fe098e4bb6a90f9b2a3f",
+    "epochs": 4
+  },
+  "a0_fold2": {
+    "family": "A0",
+    "fold": 2,
+    "seed": 42,
+    "filename": "fold2.pt",
+    "sha256": "7ef960864d707b072691f0bead77f45d4a00c9d50335a74bec2bf26e58b97b9b",
+    "epochs": 4
+  },
+  "full224_fold3": {
+    "family": "Full224",
+    "fold": 3,
+    "seed": 42,
+    "filename": "full224_seed42_fold3_refit.pt",
+    "sha256": "ba847f446421858545db18ca486ab7e4b516205933e3763e9f35d7ba8f00305f",
+    "epochs": 4
+  },
+  "a0_fold3": {
+    "family": "A0",
+    "fold": 3,
+    "seed": 42,
+    "filename": "fold3.pt",
+    "sha256": "bd60f13d4dc0e8dabf0623dbfe2a2d28e69b765a03eb2cc49c3dd4d07ba5d167",
+    "epochs": 4
+  },
+  "full224_fold4": {
+    "family": "Full224",
+    "fold": 4,
+    "seed": 42,
+    "filename": "full224_seed42_fold4_refit.pt",
+    "sha256": "9fced65c58debd4f34bdf14ce4aefed679e529a8154490a9ee29ff6c3a5429f3",
+    "epochs": 5
+  },
+  "a0_fold4": {
+    "family": "A0",
+    "fold": 4,
+    "seed": 42,
+    "filename": "fold4.pt",
+    "sha256": "5223983667bbce8bb162e9eb0fd36d8aac8d8301fb21461f0deb37fd3e518647",
+    "epochs": 5
+  }
+}

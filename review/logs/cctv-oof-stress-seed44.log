@@ -1,0 +1,66 @@
+[{"stream_name":"stderr","time":7.967047042,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.967115122,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.967122989,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.967127285,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.596542873,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.596572027,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.596578595,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.596586875,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":9.8850431,"data":"FROZEN_REPLAY_SETUP_OK\n"}
+,{"stream_name":"stdout","time":26.052059541,"data":"OOF_STRESS_GPU Tesla T4\n"}
+,{"stream_name":"stdout","time":29.602034284,"data":"Downloading: \"https://download.pytorch.org/models/r3d_18-b3b3357e.pth\" to /root/.cache/torch/hub/checkpoints/r3d_18-b3b3357e.pth\n"}
+,{"stream_name":"stderr","time":29.60315749,"data":"\r  0%|          | 0.00/127M [00:00\u003c?, ?B/s]\n"}
+,{"stream_name":"stderr","time":29.703907618,"data":"\r  0%|          | 0.00/127M [00:00\u003c?, ?B/s]\r  5%|▌         | 7.00M/127M [00:00\u003c00:01, 73.3MB/s]\n"}
+,{"stream_name":"stderr","time":29.803580072,"data":"\r  5%|▌         | 7.00M/127M [00:00\u003c00:01, 73.3MB/s]\r 20%|█▉        | 25.4M/127M [00:00\u003c00:00, 143MB/s] \n"}
+,{"stream_name":"stderr","time":29.90505868,"data":"\r 20%|█▉        | 25.4M/127M [00:00\u003c00:00, 143MB/s] \r 38%|███▊      | 47.9M/127M [00:00\u003c00:00, 185MB/s]\n"}
+,{"stream_name":"stderr","time":30.013019669,"data":"\r 38%|███▊      | 47.9M/127M [00:00\u003c00:00, 185MB/s]\r 52%|█████▏    | 65.6M/127M [00:00\u003c00:00, 180MB/s]\n"}
+,{"stream_name":"stderr","time":30.113097436,"data":"\r 52%|█████▏    | 65.6M/127M [00:00\u003c00:00, 180MB/s]\r 69%|██████▉   | 88.0M/127M [00:00\u003c00:00, 199MB/s]\n"}
+,{"stream_name":"stderr","time":30.213697389,"data":"\r 69%|██████▉   | 88.0M/127M [00:00\u003c00:00, 199MB/s]\r 87%|████████▋ | 111M/127M [00:00\u003c00:00, 211MB/s] \n"}
+,{"stream_name":"stderr","time":30.282786515,"data":"\r 87%|████████▋ | 111M/127M [00:00\u003c00:00, 211MB/s] \r100%|██████████| 127M/127M [00:00\u003c00:00, 197MB/s]\n"}
+,{"stream_name":"stderr","time":30.351987189,"data":"\r100%|██████████| 127M/127M [00:00\u003c00:00, 197MB/s]\n"}
+,{"stream_name":"stderr","time":30.352023375,"data":"\n"}
+,{"stream_name":"stderr","time":30.352026517,"data":"\n"}
+,{"stream_name":"stdout","time":128.112023697,"data":"OOF_STRESS_PROGRESS 0 50 317\n"}
+,{"stream_name":"stdout","time":228.072420483,"data":"OOF_STRESS_PROGRESS 0 100 317\n"}
+,{"stream_name":"stdout","time":329.54622372,"data":"OOF_STRESS_PROGRESS 0 150 317\n"}
+,{"stream_name":"stdout","time":423.988915841,"data":"OOF_STRESS_PROGRESS 0 200 317\n"}
+,{"stream_name":"stdout","time":521.360160392,"data":"OOF_STRESS_PROGRESS 0 250 317\n"}
+,{"stream_name":"stdout","time":615.806481919,"data":"OOF_STRESS_PROGRESS 0 300 317\n"}
+,{"stream_name":"stdout","time":646.349778654,"data":"OOF_STRESS_FOLD_COMPLETE 0 1585\n"}
+,{"stream_name":"stdout","time":760.098478843,"data":"OOF_STRESS_PROGRESS 1 50 316\n"}
+,{"stream_name":"stdout","time":857.97024004,"data":"OOF_STRESS_PROGRESS 1 100 316\n"}
+,{"stream_name":"stdout","time":962.196340589,"data":"OOF_STRESS_PROGRESS 1 150 316\n"}
+,{"stream_name":"stdout","time":1063.09969895,"data":"OOF_STRESS_PROGRESS 1 200 316\n"}
+,{"stream_name":"stdout","time":1159.179255437,"data":"OOF_STRESS_PROGRESS 1 250 316\n"}
+,{"stream_name":"stdout","time":1251.516055314,"data":"OOF_STRESS_PROGRESS 1 300 316\n"}
+,{"stream_name":"stdout","time":1279.444911457,"data":"OOF_STRESS_FOLD_COMPLETE 1 1580\n"}
+,{"stream_name":"stdout","time":1379.803135615,"data":"OOF_STRESS_PROGRESS 2 50 316\n"}
+,{"stream_name":"stdout","time":1484.051665338,"data":"OOF_STRESS_PROGRESS 2 100 316\n"}
+,{"stream_name":"stdout","time":1582.954427777,"data":"OOF_STRESS_PROGRESS 2 150 316\n"}
+,{"stream_name":"stdout","time":1677.851237924,"data":"OOF_STRESS_PROGRESS 2 200 316\n"}
+,{"stream_name":"stdout","time":1770.26548902,"data":"OOF_STRESS_PROGRESS 2 250 316\n"}
+,{"stream_name":"stdout","time":1866.967672786,"data":"OOF_STRESS_PROGRESS 2 300 316\n"}
+,{"stream_name":"stdout","time":1896.428325227,"data":"OOF_STRESS_FOLD_COMPLETE 2 1580\n"}
+,{"stream_name":"stdout","time":2016.775215,"data":"OOF_STRESS_PROGRESS 3 50 317\n"}
+,{"stream_name":"stdout","time":2111.886093864,"data":"OOF_STRESS_PROGRESS 3 100 317\n"}
+,{"stream_name":"stdout","time":2219.027577304,"data":"OOF_STRESS_PROGRESS 3 150 317\n"}
+,{"stream_name":"stdout","time":2323.795534226,"data":"OOF_STRESS_PROGRESS 3 200 317\n"}
+,{"stream_name":"stdout","time":2418.02996743,"data":"OOF_STRESS_PROGRESS 3 250 317\n"}
+,{"stream_name":"stdout","time":2518.519011879,"data":"OOF_STRESS_PROGRESS 3 300 317\n"}
+,{"stream_name":"stdout","time":2547.749195873,"data":"OOF_STRESS_FOLD_COMPLETE 3 1585\n"}
+,{"stream_name":"stdout","time":2666.574567695,"data":"OOF_STRESS_PROGRESS 4 50 322\n"}
+,{"stream_name":"stdout","time":2768.877764436,"data":"OOF_STRESS_PROGRESS 4 100 322\n"}
+,{"stream_name":"stdout","time":2872.484213622,"data":"OOF_STRESS_PROGRESS 4 150 322\n"}
+,{"stream_name":"stdout","time":2977.020088676,"data":"OOF_STRESS_PROGRESS 4 200 322\n"}
+,{"stream_name":"stdout","time":3070.91213566,"data":"OOF_STRESS_PROGRESS 4 250 322\n"}
+,{"stream_name":"stdout","time":3170.602208279,"data":"OOF_STRESS_PROGRESS 4 300 322\n"}
+,{"stream_name":"stdout","time":3212.651300764,"data":"OOF_STRESS_FOLD_COMPLETE 4 1610\n"}
+,{"stream_name":"stderr","time":3218.880046358,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3218.880077915,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3219.044529205,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3219.044558026,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3219.897136814,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":3219.996968905,"data":"[NbConvertApp] Writing 412618 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":3222.770105602,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3223.362647958,"data":"[NbConvertApp] Writing 725577 bytes to __results__.html\n"}
+]
