@@ -1,48 +1,52 @@
-# Проверка результатов статьи · Revision 29
+# Data dictionary and experiment records
 
-**Does Training on Degraded Clips Improve Fight Detection in Continuous CCTV Video?**  
-Материалы для научного руководителя, 17 декабря 2026 г.
+[Study overview](../README.md) · [Statistical methods](../docs/methods.md) · [Analysis code](../analysis/README.md)
 
-Начните с [протокола от 15 декабря](protocols/2026-12-15_RU.md). В нём заранее выбрано одно основное сравнение на 66 записях UBI-Fights — разность полноты обнаружения эпизодов между A0 и Full224. Для проверки чисел откройте [расчёт по этим записям](analysis/replication.json) и [пояснение к AUROC и выборке](STATISTICS_RU.md). Дополнительный парный эксперимент при 48 px описан в [отдельном плане от 16 декабря](protocols/2026-12-16_followup_RU.md).
+This directory retains the original recording codes and stable links to protocols, runs and exported scores. The two source datasets are [RWF-2000](https://doi.org/10.1109/ICPR48806.2021.9412502) and [UBI-Fights](https://doi.org/10.1016/j.patrec.2021.01.031). Source videos and model checkpoints are excluded.
 
-## Как повторить расчёт
+## RWF-2000
 
-Скачайте весь архив и распакуйте в доступный для записи каталог. В терминале перейдите в папку с `verify.py`. В проверенном окружении использовался Python 3.14. Если запускаете из GitHub, файл находится в папке `review`. При установке зависимостей рекомендуется отдельное виртуальное окружение.
+[Clip scores](exports/RWF_dev.csv) contain 23,820 rows. Each of 1,588 clips occurs under three seeds and five conditions. Use `clip_id`, `seed` and `condition` together as the key. Repeated rows for a clip share a label and scene group.
+
+| Field | Meaning |
+|---|---|
+| clip_id | Coded development clip |
+| scene_id, fold_id | Inferred scene group and held-out fold |
+| label | 1 for fight and 0 for non-fight |
+| seed | 42, 43 or 44 |
+| condition | Clean, 48 px, 64 px, 96 px or JPEG 35 |
+| Full224, VideoMAE, A0 | Predicted fight scores for this clip |
+
+The [development and test arrays](../analysis/cohorts/data/) are separate. See the [stress-test plan](protocols/OOF_STRESS_FROZEN_PROTOCOL_RU.md) and [augmentation plan](protocols/RWF_RESOLUTION_A0_A1_PROTOCOL_RU.md).
+
+## UBI-Fights
+
+[Event annotations](exports/UBI_events.csv) have 207 episode rows and 53 rows with empty event fields for ordinary recordings. Sum durations once per `recording_id`. Intervals include the start time and exclude the end. Multiple windows and episodes from a recording are dependent.
+
+| Sample | Recordings | Unique windows per condition | Source files |
+|---|---:|---:|---|
+| A · initial | A001–A040 | 13,448 | [Historical](raw/first_historical/) · [Phase 1](raw/first_phase1/) · [Phase 2](raw/first_phase2/) · [Matched checkpoints](raw/first_matched/) |
+| B · replication | B001–B066 | 14,330 | [Native](raw/original/) · [48 pixels](raw/px48/) |
+
+Use [the CSV index](raw/index.csv) to locate each file and its SHA-256. The four exports for A provide different scores for the same windows. B has paired `window_end_frame` values at both resolutions. Each row records an endpoint in seconds and model-specific scores. For B, the score names identify the model and fold. The logit fields hold the class outputs before normalization. Do not count the two versions of B as separate recordings.
+
+## Provenance
+
+| Material | Location |
+|---|---|
+| Primary plan and file identity | [Original protocol](protocols/2026-12-15_RU.md) · [Input record](protocols/lock.json) · [Journal](protocols/journal_excerpt.txt) |
+| Selection | [66 coded recordings](protocols/replication_cohort.csv) |
+| Additional analyses | [Resolution replay](protocols/2026-12-16_followup_RU.md) · [Threshold transfer](protocols/2026-12-17_operating_points.md) |
+| Kaggle jobs | [Versions and times](runs/index.csv) · [Checkpoint hashes](runs/checkpoint_hashes.json) |
+| Outputs | [Native](runs/original/results.json) · [Resized](runs/px48/results.json) |
+| Logs | [21 logs and digests](logs/index.csv) · [Native run](logs/ubi-heldout-replication-20261215.log) · [48 px run](logs/ubi-paired-48px-20261216.log) |
+
+In the log register, `original_sha256` identifies the original log and `included_sha256` identifies the version distributed here. Recording names were replaced by codes where indicated. The original 15 December protocol has the same SHA-256 as both fields in the local input record.
+
+To verify the protocol alone from the repository root, run
 
 ```sh
-python -m pip install -r requirements.txt
-python verify.py --quick
-python verify.py --out restored_tables.json
+python -c "import hashlib,json,pathlib as p; r=p.Path('review/protocols'); h=hashlib.sha256((r/'2026-12-15_RU.md').read_bytes()).hexdigest(); d=json.loads((r/'lock.json').read_bytes()); print(h); raise SystemExit(0 if h==d['original_protocol_sha256']==d['input_hashes']['protocol.md'] else 'SHA-256 mismatch')"
 ```
 
-Первая проверка сверяет SHA-256, сопоставляет исходные оконные оценки с массивами для анализа и использует часть сохранённых интервалов. Полная команда заново рассчитывает и эти интервалы. Она сравнивает все 30 строк таблиц II–VI с [числами, перенесёнными из LaTeX](tables_r29.json), а также проверяет три матрицы на рисунке 1. Признак успешного завершения — строка `PASS Revision 29`. Для повторного запуска укажите новое имя выходного файла или просто выполните `python verify.py`. Скрипт работает на CPU и создаёт временную копию рядом с папкой архива. После установки зависимостей доступ к Kaggle и сети для расчётов не нужен.
-
-## Просмотр без Python
-
-- [RWF_dev.csv](exports/RWF_dev.csv) содержит 1 588 клипов × 3 сида × 5 условий. Одна строка соответствует одному сочетанию. В ней указаны код клипа, группа сцены, фолд, метка (1 — драка), сид, условие и три исходные оценки. Повторения клипа не являются независимыми наблюдениями.
-- [UBI_events.csv](exports/UBI_events.csv) связывает коды A001–A040 и B001–B066 с оконными CSV. На каждый эпизод отведена одна строка. Для 53 фоновых записей оставлена по одной строке с пустыми границами эпизода. Всего 260 строк данных. Длительность и число окон повторяются у каждой записи с несколькими эпизодами. При суммировании времени учтите каждую запись один раз.
-
-В CSV разделителем служит запятая, десятичным знаком — точка. Обе выгрузки можно сверить с исходными массивами командой `python export_csv.py`.
-
-## Состав архива
-
-| Что можно проверить | Материал |
-|---|---|
-| Время фиксации плана и запроса на запуск | [Выдержка из журнала](protocols/journal_excerpt.txt), [хэши исходных файлов](protocols/lock.json). Фиксация локальная, публичной пререгистрации не было. |
-| Состав повторной выборки | [66 записей с кодами и хэшами](protocols/replication_cohort.csv). Исходные имена видео заменены кодами. |
-| Результаты двух запусков Kaggle | [Версии, ссылки, время и хэши](runs/index.csv), [исходное разрешение](runs/original/), [48 px](runs/px48/). Сами блокноты могут требовать доступа к аккаунту владельца. |
-| Логи вычислений | [Реестр 21 сохранённого лога](logs/index.csv), [15 декабря](logs/ubi-heldout-replication-20261215.log), [16 декабря](logs/ubi-paired-48px-20261216.log). Реестр различает хэш оригинала и копии после замены имён записей. |
-| Исходные числовые прогнозы | [Реестр 292 CSV](raw/index.csv) и [массивы NPZ с метками и группами](analysis/data/). В четырёх выгрузках первой группы повторяются одни и те же 13 448 окон. В двух выгрузках второй группы по 14 330 одинаковых по времени окон. |
-| Таблицы II и III, RWF-2000 | [Эффекты по условиям](analysis/clip_sensitivity.json), [оценки и парные интервалы](analysis/table_III_intervals.csv), [расчёт по сценам](analysis/intervals.py). |
-| Таблицы IV и V, первые 40 записей | [Результаты](analysis/external.json), [агрегирование AUROC](analysis/pair_audit.json), [чувствительность к границам эпизодов](analysis/boundary.json). |
-| Повторная проверка, 66 записей | [Основной контраст и дополнительные оценки](analysis/replication.json), [влияние одной длинной записи](analysis/influence.json). |
-| Таблица VI, изменение разницы A0 и Full224 при 48 px | [Расчёт](interactions/recalculate.py), [значения и интервалы](interactions/results.json). В материалах прежних редакций под этим номером встречается другая таблица. |
-| Сверка файлов | [SHA-256 всех входящих файлов, кроме самого реестра](files.sha256.json), [сверка окон](audit_raw.py), [полная проверка](verify.py). |
-
-## Границы воспроизводимости
-
-Архив воспроизводит численные результаты по зафиксированным прогнозам. Таблица I представляет обзор публикаций и требует отдельной сверки по первоисточникам. Вложенные описания старых расчётов сохранены для истории. Нумерация выше соответствует Revision 29.
-
-Видео, кадры, веса, ключи доступа и личные пути в комплект не входят. Для повторного обучения и получения прогнозов из исходных видео понадобятся исходные наборы данных, разрешения на их использование и отдельное окружение. Не публикуйте исследовательские данные без проверки прав на распространение. Полные права на исходные наборы принадлежат их правообладателям.
-
-[Протокол полного пересчёта на CPU от 17 декабря](verification.txt)
+The original protocol and plans document local research decisions. Access to the Git repository does not establish access rights to the underlying datasets.

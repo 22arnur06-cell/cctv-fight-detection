@@ -1,0 +1,4 @@
+*.npz binary
+*.csv -text
+*.json -text
+*.md -text

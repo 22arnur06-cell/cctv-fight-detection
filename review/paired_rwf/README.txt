@@ -1,1 +1,0 @@
-Run python paired_rwf.py Reproduce_External_Validation.zip in the extracted directory with NumPy installed. Results_RU.md explains the post hoc contrast. The nested archive reproduces the previous results.

@@ -6,7 +6,7 @@ import numpy as np
 root=Path(__file__).resolve().parent
 def rows_rwf():
     yield ['clip_id','scene_id','fold_id','label','seed','condition','Full224','VideoMAE','A0']
-    with np.load(root/'analysis/data/rwf_development.npz',allow_pickle=False) as data:
+    with np.load(root.parent/'analysis/cohorts/data/rwf_development.npz',allow_pickle=False) as data:
         y,g,f,s=(data[k] for k in ('label','scene','fold','scores'))
         assert s.shape==(3,3,5,1588)
         for i in range(len(y)):
@@ -16,7 +16,7 @@ def rows_rwf():
 def rows_ubi():
     yield ['recording_id','duration_seconds','windows','event_count','event_no','start_seconds','end_seconds']
     for key,prefix in [('stream','A'),('second','B')]:
-        with np.load(root/f'analysis/data/{key}.npz',allow_pickle=False) as data:
+        with np.load(root.parent/f'analysis/cohorts/data/{key}.npz',allow_pickle=False) as data:
             events=data['events']
             for j,(dur,n) in enumerate(zip(data['duration'],data['windows'],strict=True)):
                 subset=events[events[:,0]==j]

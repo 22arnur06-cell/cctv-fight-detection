@@ -4,7 +4,7 @@ import csv, hashlib, json, sys
 import numpy as np
 from scipy.stats import rankdata
 root = Path(__file__).resolve().parent
-sys.path.insert(0,str(root/'analysis'))
+sys.path.insert(0,str(root.parent/'analysis/cohorts'))
 from stream import Recording, R3D
 from external import policy
 
@@ -47,7 +47,7 @@ def audit():
         return mat
     def compare(x,y):
         np.testing.assert_allclose(x,y,atol=1e-10,rtol=0)
-    first=np.load(root/'analysis/data/stream.npz',allow_pickle=False)
+    first=np.load(root.parent/'analysis/cohorts/data/stream.npz',allow_pickle=False)
     h,m,p,q=[csv_matrix('first_'+kind,'A',first) for kind in ('historical','matched','phase1','phase2')]
     compare(h['full224_score'],first['historical'])
     compare(h['videomae_score'],first['videomae'])
@@ -57,7 +57,7 @@ def audit():
         for i in (2,3,4):
             compare((p if i==2 else q)[f'{k}_fold{i}_score'],first[k][:,i])
     print('Cohort A: 160 CSV files -> 13,448 aligned windows and 12 series',flush=True)
-    second=np.load(root/'analysis/data/second.npz',allow_pickle=False)
+    second=np.load(root.parent/'analysis/cohorts/data/second.npz',allow_pickle=False)
     rec=[]; start=0
     for j,n in enumerate(second['windows']):
         section=slice(start,start+n)
@@ -66,7 +66,7 @@ def audit():
         intervals=[(a,b) for i,a,b in second['events'] if i==j]
         duration=second['duration'][j]
         rec.append(Recording(section,times,duration,intervals,duration-sum(b-a for a,b in intervals)))
-    count=np.load(root/'interactions/counts.npz',allow_pickle=False)
+    count=np.load(root.parent/'analysis/interactions/counts.npz',allow_pickle=False)
     compare(count['events'],[len(r.events) for r in rec])
     compare(count['seconds'],[r.background for r in rec])
     def within(r,x):
@@ -88,7 +88,7 @@ def audit():
                 compare(data[:,0],count['found'][cond,model,fold])
                 compare(data[:,1],count['starts'][cond,model,fold])
                 compare([within(r,scores) for r in rec if r.events],count['auc'][cond,model,fold])
-    compare(count['auc'],np.load(root/'paired_ubi/paired_inputs.npz')['auc'])
+    compare(count['auc'],np.load(root.parent/'analysis/paired_ubi/paired_inputs.npz')['auc'])
     print('Cohort B: 132 CSV files -> 14,330 matched windows per condition, 115 events, all five pairs verified',flush=True)
 if __name__=='__main__':
     audit()
